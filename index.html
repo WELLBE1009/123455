@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>九州温浴スタンプラリー</title>
+  <style>
+    body { font-family: sans-serif; padding: 1rem; }
+    .facility { margin-bottom: 1rem; }
+    .stamped { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>スタンプラリー</h1>
+  <p>各施設のQRを読み取ってスタンプを集めよう！</p>
+
+  <div id="facilities"></div>
+  <p>スタンプ数: <span id="count">0</span>/9</p>
+
+  <script>
+    const facilities = [
+      "コロナの湯", "おとぎの杜", "天拝の郷", "ウェルビー福岡",
+      "游心の湯", "こもれび", "てんくう", "あがんなっせ", "サウナサン"
+    ];
+    const stamps = JSON.parse(localStorage.getItem("stamps") || "[]");
+
+    function render() {
+      const container = document.getElementById("facilities");
+      container.innerHTML = "";
+      facilities.forEach((name, i) => {
+        const div = document.createElement("div");
+        div.className = "facility";
+        const stamped = stamps.includes(i);
+        div.innerHTML = `${name} - <button onclick="stamp(${i})"${stamped ? " disabled" : ""}>
+          ${stamped ? "取得済" : "スタンプ押す"}</button>`;
+        if (stamped) div.classList.add("stamped");
+        container.appendChild(div);
+      });
+      document.getElementById("count").textContent = stamps.length;
+    }
+
+    function stamp(index) {
+      if (!stamps.includes(index)) {
+        stamps.push(index);
+        localStorage.setItem("stamps", JSON.stringify(stamps));
+        render();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
